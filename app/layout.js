@@ -51,6 +51,31 @@ const poppins = Poppins({
 
 
 
+const title = "Lalit Gautam | Global Citizen, Startup Builder";
+const description =
+  "Lalit Gautam is a global citizen with a passion for building startups and inspiring change worldwide.";
+
+export const metadata = {
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"
+  ),
+  title,
+  description,
+  openGraph: {
+    title,
+    description,
+    url: "/",
+    type: "website",
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: title }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+    images: ["/og-image.png"],
+  },
+};
+
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
